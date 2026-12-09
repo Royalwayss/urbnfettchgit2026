@@ -3,7 +3,7 @@ session_start();
 require_once __DIR__ . '/include/db.php';
 
 if (!empty($_SESSION['admin_id'])) {
-    header('Location: index.php');
+    echo '<script>window.location.href="index.php";</script>';
     exit;
 }
 
@@ -26,7 +26,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if ($admin && password_verify($password, $admin['password'])) {
             $_SESSION['admin_id']       = $admin['id'];
             $_SESSION['admin_username'] = $admin['username'];
-            header('Location: index.php');
+            echo '<script>window.location.href="index.php";</script>';
             exit;
         } else {
             $error = 'Invalid username or password.';

@@ -13,9 +13,10 @@ if (session_status() === PHP_SESSION_NONE) {
 require_once __DIR__ . '/db.php';
 
 if (empty($_SESSION['admin_id'])) {
-    // Use an absolute URL (via BASEURL from db.php), not a relative one -
-    // a relative "login.php" would resolve wrongly when this is included
-    // from admin/ajax/*.php (it would point at admin/ajax/login.php).
-    header('Location: ' . BASEURL . 'admin/login.php');
+    // Absolute URL (via BASEURL) so this still points to the right place
+    // when included from admin/ajax/*.php, not just admin/*.php.
+    // JS redirect instead of header('Location: ...') so it works even if
+    // some other included file has already printed a stray character.
+    echo '<script>window.location.href="' . BASEURL . 'admin/login.php";</script>';
     exit;
 }
